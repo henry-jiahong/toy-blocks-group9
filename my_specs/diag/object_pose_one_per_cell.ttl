@@ -1,0 +1,141 @@
+# Object Poses axis (STAR-Gen VB-POSE), factor: object position.
+#
+# STAR-Gen's factor is the manipulated object pose. This repository checks
+# the initial position only (no orientation) and calls the factor object
+# position ("manipulated" is omitted for brevity).
+#
+# You decide what "enough coverage" means for your dataset. Fill in every
+# "TODO" below in a copy of this file, then verify your dataset with it:
+#
+#   uv run python scripts/store.py verify --store stores/<repo_name> --spec <your copy>
+#
+# To check another axis in the same run, append its spec file after this one
+# (--spec a.ttl b.ttl, the same as repeating --spec). Axes without a spec
+# file are not checked.
+#
+# verify renames the individuals below (spec:...) under the store's IRI for
+# this spec, so several copies of this file can share one store.
+#
+# Guide: docs/object_pose.md
+#
+# Units and frame: metres, env-local frame (the same frame as the
+# object_position.<name> dataset columns and the task cfg's init_state.pos).
+#
+# One block per object you want checked. Delete a block to stop checking that
+# object; copy a block to check another one. Objects without a block are
+# recorded but never checked.
+
+# ---------------------------------------------------------------------------
+# Our requirement (2026-12-16)
+#
+# Area: where each block starts under eval/toy_blocks_collection_eval.py, its centre +-3 cm in x and y
+# (green 3.45, 0.82; blue 3.33, 0.82; red 3.39, 0.72). The public evaluation file is our measure of
+# success, so this is the region the data has to cover.
+#
+# Grid: 3 x 3 cells, at least 3 episodes per cell. This is the finest grid that a 100-episode dataset
+# meets reliably. If 100 episodes start uniformly over the area, a cell expects 11.1 of them and holds
+# fewer than 3 with probability 0.07%, so a violation points to a real hole and not to sampling noise.
+# A 4 x 4 grid would expect 6.2 per cell and fall below 3 with probability 4.7% per cell: over all the
+# cells of the pose and lighting specs (64) a uniform dataset would then be flagged 95% of the time.
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Diagnostic spec, not a requirement (2026-12-20)
+#
+# The areas and the 3 x 3 grid of my_specs/object_pose.ttl with a minimum of 1 start per cell
+# instead of 3. Used to check small parts of a recording that were chosen to put one
+# demonstration in every cell.
+# ---------------------------------------------------------------------------
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+# The Object Poses axis. Each block below adds one object position requirement to it.
+spec:object_pose_axis a cp:ObjectPoseAxis .
+
+# --- BEGIN OBJECT ---
+spec:object_pose_axis cp:hasRequirement spec:green_block_requirement .
+
+spec:green_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:green_block ;
+    cp:hasAreaConfiguration spec:green_block_area ;
+
+    # Minimum number of episodes whose initial position of this object falls
+    # inside each cell. Whole number, e.g. 2.
+    cp:minEpisodesPerCell 1 .
+
+spec:green_block a cp:TaskObject ;
+    # Must match the dataset column name object_position.green_block.
+    cp:name "green_block" .
+
+spec:green_block_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:green_block_grid ;
+
+    # Rectangle your data should cover: where this object may start.
+    # Numbers, e.g. 8.80 (not quoted).
+    cp:areaXMin 3.42 ; cp:areaXMax 3.48 ;
+    cp:areaYMin 0.79 ; cp:areaYMax 0.85 .
+
+spec:green_block_grid a cp:CoverageGrid ;
+    # Number of cells along x (width) and along y (height).
+    # Cell width = (areaXMax - areaXMin) / numCellW. Whole numbers, e.g. 3.
+    cp:numCellW 3 ; cp:numCellH 3 .
+# --- END OBJECT ---
+
+# --- BEGIN OBJECT ---
+spec:object_pose_axis cp:hasRequirement spec:blue_block_requirement .
+
+spec:blue_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:blue_block ;
+    cp:hasAreaConfiguration spec:blue_block_area ;
+
+    # Minimum number of episodes whose initial position of this object falls
+    # inside each cell. Whole number, e.g. 2.
+    cp:minEpisodesPerCell 1 .
+
+spec:blue_block a cp:TaskObject ;
+    # Must match the dataset column name object_position.blue_block.
+    cp:name "blue_block" .
+
+spec:blue_block_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:blue_block_grid ;
+
+    # Rectangle your data should cover: where this object may start.
+    # Numbers, e.g. 8.80 (not quoted).
+    cp:areaXMin 3.3 ; cp:areaXMax 3.36 ;
+    cp:areaYMin 0.79 ; cp:areaYMax 0.85 .
+
+spec:blue_block_grid a cp:CoverageGrid ;
+    # Number of cells along x (width) and along y (height).
+    # Cell width = (areaXMax - areaXMin) / numCellW. Whole numbers, e.g. 3.
+    cp:numCellW 3 ; cp:numCellH 3 .
+# --- END OBJECT ---
+
+# --- BEGIN OBJECT ---
+spec:object_pose_axis cp:hasRequirement spec:red_block_requirement .
+
+spec:red_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:red_block ;
+    cp:hasAreaConfiguration spec:red_block_area ;
+
+    # Minimum number of episodes whose initial position of this object falls
+    # inside each cell. Whole number, e.g. 2.
+    cp:minEpisodesPerCell 1 .
+
+spec:red_block a cp:TaskObject ;
+    # Must match the dataset column name object_position.red_block.
+    cp:name "red_block" .
+
+spec:red_block_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:red_block_grid ;
+
+    # Rectangle your data should cover: where this object may start.
+    # Numbers, e.g. 8.80 (not quoted).
+    cp:areaXMin 3.36 ; cp:areaXMax 3.42 ;
+    cp:areaYMin 0.69 ; cp:areaYMax 0.75 .
+
+spec:red_block_grid a cp:CoverageGrid ;
+    # Number of cells along x (width) and along y (height).
+    # Cell width = (areaXMax - areaXMin) / numCellW. Whole numbers, e.g. 3.
+    cp:numCellW 3 ; cp:numCellH 3 .
+# --- END OBJECT ---
